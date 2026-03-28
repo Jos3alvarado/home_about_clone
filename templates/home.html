@@ -1,20 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJANGO HOME | ABOUT</title>
-</head>
-<body>
-    <header>
-        <h1>
-            Home | About
-        </h1>
-    </header>
-    <main>
-        <h2>
-            Este es el home de mi sitio web
-        </h2>
-    </main>
-</body>
-</html>
+{% extends "_base.html" %}
+
+{% block content %}
+    <p>
+        Este es el home de mi sitio web, y esta es la página de inicio.
+    </p>
+{% endblock content %}
