@@ -1,64 +1,89 @@
 # 🏠 Home-About Project
 
-Un proyecto web simple construido con **Django** que presenta dos páginas principales: una página de inicio (Home) y una página de información (About).
+Un proyecto web simple construido con **Django** que presenta dos páginas principales: `Home` y `About`, implementadas con vistas basadas en clases y plantilla base.
 
-## 📋 Descripción
+---
 
-Este proyecto es una aplicación web básica de Django que demuestra la creación de páginas estáticas utilizando el framework de Django. Incluye:
+## 📋 Descripción general
 
-- **Página de Inicio (Home)**: Una página de bienvenida con contenido introductorio.
-- **Página de Información (About)**: Una página que proporciona detalles sobre el proyecto o la organización.
+- Django app mínima para páginas estáticas con estructura clara y buenas prácticas.
+- Rutas definidas en `pages/urls.py`:
+  - `/` → `HomePageView` → `templates/home.html`
+  - `/about/` → `AboutPageView` → `templates/about.html`
+- Plantillas heredan de `templates/_base.html` con bloque `content`.
 
-El proyecto utiliza el sistema de plantillas de Django para renderizar el contenido HTML de manera dinámica.
+---
 
-## 🚀 Instalación y Configuración
+## 🔨 Cambios e implementaciones realizadas
+
+1. Vistas basadas en clase usando `django.views.generic.TemplateView`:
+   - `pages/views.py`:
+     - `HomePageView`: `template_name = "home.html"`
+     - `AboutPageView`: `template_name = "about.html"`
+
+2. Configuración de URL principal:
+   - `base_project/urls.py`:
+     - `path("", include("pages.urls"))`
+   - `pages/urls.py`:
+     - `path("", HomePageView.as_view(), name="home")`
+     - `path("about/", AboutPageView.as_view(), name="about")`
+
+3. Plantillas HTML:
+   - `templates/_base.html` (layout común, estilos y encabezado/enlaces de navegación)
+   - `templates/home.html` (contenido de bienvenida):
+     - Texto: "Este es el home de mi sitio web..."
+   - `templates/about.html` (contenido about):
+     - Texto: "Este es el about de mi sitio web..."
+
+4. Base de datos local con SQLite inscrita en `db.sqlite3`.
+
+5. Reglas de despliegue local estándar de Django.
+
+---
+
+## 🚀 Instalación y ejecución (actualizado)
 
 ### Prerrequisitos
 
-- Python 3.8 o superior
-- pip (gestor de paquetes de Python)
+- Python 3.8+
+- pip
+- Virtualenv recomendado
 
-### Pasos de Instalación
+### Pasos rápidos
 
-1. **Clona o descarga el proyecto**:
-   ```bash
-   git clone <url-del-repositorio>
-   cd home-about
-   ```
+```bash
+git clone <url-del-repositorio>
+cd home-about
+python -m venv .venv
+.venv\Scripts\activate        # Windows
+# source .venv/bin/activate   # macOS / Linux
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-2. **Instala las dependencias**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### Endpoints disponibles
 
-3. **Configura la base de datos**:
-   ```bash
-   python manage.py migrate
-   ```
+- `http://127.0.0.1:8000/` → Home
+- `http://127.0.0.1:8000/about/` → About
+- `http://127.0.0.1:8000/admin/` → Panel admin (requiere superusuario)
 
-4. **Ejecuta el servidor de desarrollo**:
-   ```bash
-   python manage.py runserver
-   ```
+---
 
-5. **Accede a la aplicación**:
-   - Página de Inicio: [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-   - Página About: [http://127.0.0.1:8000/about/](http://127.0.0.1:8000/about/)
-
-## 📁 Estructura del Proyecto
+## 📁 Estructura del proyecto
 
 ```
 home-about/
-├── db.sqlite3                    # Base de datos SQLite
-├── manage.py                     # Script de gestión de Django
-├── requirements.txt              # Dependencias del proyecto
-├── base_project/                 # Configuración principal de Django
+├── db.sqlite3
+├── manage.py
+├── requirements.txt
+├── base_project/
 │   ├── __init__.py
 │   ├── asgi.py
 │   ├── settings.py
 │   ├── urls.py
 │   └── wsgi.py
-├── pages/                        # Aplicación Django para las páginas
+├── pages/
 │   ├── __init__.py
 │   ├── admin.py
 │   ├── apps.py
@@ -68,40 +93,45 @@ home-about/
 │   ├── views.py
 │   └── migrations/
 │       └── __init__.py
-└── templates/                    # Plantillas HTML
+└── templates/
+    ├── _base.html
     ├── home.html
     └── about.html
 ```
 
-## 🛠️ Tecnologías Utilizadas
+---
 
-- **Django**: Framework web de Python para el desarrollo rápido y limpio.
-- **Python**: Lenguaje de programación principal.
-- **HTML/CSS**: Para el marcado y estilo de las páginas (a través de plantillas).
-- **SQLite**: Base de datos ligera para desarrollo.
+## 🛠️ Tecnologías y dependencias
 
-## 📖 Uso
+- Django (versión en `requirements.txt`)
+- Python
+- SQLite
 
-### Navegación
+---
 
-- La página principal (`/`) muestra el contenido de `home.html`.
-- La página de información (`/about/`) muestra el contenido de `about.html`.
+## 🧩 Personalización rápida
 
-### Personalización
+- Cambiar contenido de la página:
+  - `templates/home.html`
+  - `templates/about.html`
+- Modificar layout global:
+  - `templates/_base.html`
+- Añadir nueva ruta:
+  - `pages/views.py` (nueva clase `TemplateView`)
+  - `pages/urls.py` (nuevo `path`)
 
-Para modificar el contenido de las páginas, edita los archivos en la carpeta `templates/`:
+---
 
-- `templates/home.html`: Contenido de la página de inicio.
-- `templates/about.html`: Contenido de la página de información.
+## 🧪 Comandos útiles
 
-## 🔧 Comandos Útiles
+- `python manage.py runserver`
+- `python manage.py makemigrations`
+- `python manage.py migrate`
+- `python manage.py createsuperuser`
+- `python manage.py test`
 
-- **Ejecutar servidor**: `python manage.py runserver`
-- **Crear migraciones**: `python manage.py makemigrations`
-- **Aplicar migraciones**: `python manage.py migrate`
-- **Crear superusuario**: `python manage.py createsuperuser`
-- **Ejecutar tests**: `python manage.py test`
+---
 
+## 📌 Notas finales
 
-
-¡Gracias por revisar este proyecto!
+Este README está ahora sincronizado con la implementación actual del proyecto y describe con detalle la arquitectura, rutas, vistas y contenido de las páginas. Continúa la siguiente iteración con más páginas, navegación, estilos y/o funcionalidad dinámica según tus necesidades.
